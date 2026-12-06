@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Peddaoda ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:white;
+ text-align:center;
+ background:linear-gradient(135deg,#17091f,#54213f,#a34f70);
+ overflow-x:hidden;
+}
+
+.page{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px 15px;
+}
+
+.content{width:100%;max-width:750px}
+
+h1{
+ font-size:clamp(35px,8vw,60px);
+ color:#ffd5e5;
+}
+
+h2{color:#ffd5e5;font-size:28px}
+
+p{font-size:18px;line-height:1.9}
+
+button{
+ border:0;
+ border-radius:30px;
+ padding:14px 24px;
+ background:#ffd0e2;
+ color:#401b32;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:10px;
+ transition:.3s;
+}
+
+button:hover{transform:scale(1.06)}
+
+.hidden{display:none!important}
+
+.card{
+ background:#ffffff16;
+ border:1px solid #ffffff45;
+ border-radius:25px;
+ padding:25px;
+ box-shadow:0 10px 35px #0005;
+}
+
+.heart{
+ font-size:32px;
+ animation:beat 1s infinite;
+}
+
+@keyframes beat{
+ 50%{transform:scale(1.3)}
+}
+
+.photo{
+ width:100%;
+ max-height:430px;
+ object-fit:contain;
+ border-radius:22px;
+ border:3px solid #ffd5e5;
+ background:#160b25;
+ box-shadow:0 12px 35px #0008;
+}
+
+.slide{animation:appear .7s ease}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.counter{color:#ffd5e5;font-size:15px}
+
+.small{font-size:15px;color:#ffe3ee}
+
+.letter{
+ text-align:left;
+ padding:25px;
+ background:#ffffff12;
+ border-radius:20px;
+ margin-top:20px;
+}
+
+.letter p{font-size:17px}
+
+.highlight{color:#ffd0e2;font-weight:bold}
+
+</style>
+</head>
+
+<body>
+
+<audio id="birthdayMusic" loop>
+  <source src="/static/music/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" onclick="toggleMusic()">
+  🎵 Play Music
+</button>
+
+<!-- INTRO -->
+<section class="page" id="intro">
+ <div class="content">
+  <div class="heart">💗 ✨ 💗</div>
+  <p class="small">A little surprise made with lots of love...</p>
+  <h1>Hey, Peddaoda! ❤️</h1>
+
+  <div class="card">
+   <p>For someone who means more than words can explain...</p>
+   <p>I've collected a few memories and a little piece of my heart for you. 🥹</p>
+  </div>
+
+  <button onclick="startShow()">Open Your Surprise 💌</button>
+ </div>
+</section>
+
+
+<!-- PHOTO SLIDES -->
+<section class="page hidden" id="gallery">
+ <div class="content card slide">
+
+  <p class="small">A little journey through our memories ❤️</p>
+
+  <div class="counter" id="counter"></div>
+
+  <h2 id="slideTitle"></h2>
+
+  <img id="slidePhoto" class="photo" src="" alt="Our memory">
+
+  <p id="slideMessage"></p>
+
+  <button onclick="previousSlide()">← Previous</button>
+  <button onclick="nextSlide()">Next Memory →</button>
+
+  <p class="small">Every picture holds a piece of my heart 💗</p>
+
+ </div>
+</section>
+
+
+<!-- SPECIAL BIRTHDAY LETTER -->
+<section class="page hidden" id="ending">
+ <div class="content card slide">
+
+  <div class="heart">🎂 💗 🎉</div>
+
+  <p class="small">A letter from my heart to you...</p>
+
+  <h1>Happy Birthday, My Special Person ❤️</h1>
+
+  <div class="letter">
+
+   <p>
+    Some people come into our lives unexpectedly,
+    but slowly become someone we never want to lose.
+    And you are that person to me. 🥹❤️
+   </p>
+
+   <p>
+    I don't know whether words can explain how special
+    you are to me. Your smile makes my day brighter,
+    your presence makes ordinary moments beautiful,
+    and even the smallest memories with you mean a lot to me.
+   </p>
+
+   <p>
+    Sometimes I may not express my feelings properly,
+    sometimes I may tease you, irritate you or fight with you…
+    but deep inside, you hold a very special place in my heart. ❤️
+   </p>
+
+   <p class="highlight">
+    Nuvvu na life lo entha special oo neeku teluso ledho
+    naaku telidhu… but nee happiness naaku chala important.
+   </p>
+
+   <p>
+    I wish I could pause some moments with you because
+    time spent with you always feels too short.
+    I want to see you achieve everything you dream of,
+    smile without any reason and enjoy every beautiful
+    moment life gives you.
+   </p>
+
+   <p>
+    On your birthday, I have only one wish:
+    never lose that beautiful smile.
+    May life give you more happiness than you ever imagined.
+   </p>
+
+   <p>And one little thing…</p>
+
+   <p class="highlight">
+    Nuvvu naaku just oka person kaadhu…
+    naa heart lo special place occupy chesina person vi. 💞
+   </p>
+
+   <p>
+    No matter how many birthdays come and go,
+    I hope I get to wish you, celebrate you and create
+    countless beautiful memories with you.
+   </p>
+
+   <p>
+    Always stay special. Always keep smiling.
+    And never forget that someone genuinely wishes
+    the best for you. 🫶
+   </p>
+
+   <h2 style="text-align:center">
+    Happy Birthday, My Favourite Person! 🎂❤️
+   </h2>
+
+  </div>
+
+  <h2>My Bangaram, My Special One 💗</h2>
+
+  <p>
+   Nuvvu na life lo chala special.
+   Nee caring, nee love, nee support anni naaku chala precious.
+   Thank you for being there for me.
+  </p>
+
+  <p>
+   Nenu nee daggara fear lekunda open ga matladagalanu.
+   Na manchi, chedu share chesukogalanu.
+   That trust means so much to me.
+   You're my bestest senior and my favourite person. 🥹
+  </p>
+
+  <p>
+   Nuvvu eppudu happy ga undali.
+   Nee dreams anni nijam avvali.
+   Life lo entha dooram vellina nee smile matram
+   eppudu alane undali.
+  </p>
+
+  <p>
+   Nannu nuvvu chusuko, nenu ninnu chusukunta.
+   Eppudu ilane caring ga, loving ga undu.
+   Naa life lo nee place always special.
+  </p>
+
+  <h1>Happy Birthday Nanna! 🥳</h1>
+
+  <h2>Love You, Bangaram! ❤️</h2>
+
+  <p>
+   With lots of love, always there for you
+   in any situation, anywhere, anytime.
+   I'll be there for you, babu. 💗
+  </p>
+
+  <div class="heart">💗 🫶 💗</div>
+
+  <button onclick="location.reload()">Watch Again ↻</button>
+
+ </div>
+</section>
+
+
+<script>
+
+const memories = [
+
+ {
+  photo:"photo1.jpg",
+  title:"The Beginning of Something Special 💗",
+  message:"Some people make ordinary moments special. Nee caring, nee love, naaku chupinche prema, manchi chedu cheppe way... anni naaku chala special. I'm really happy our paths crossed."
+ },
+
+ {
+  photo:"photo2.jpg",
+  title:"Our Crazy Moments 😂",
+  message:"Thakkuva time lo parichayam ayina, nuvvu naaku entha close ayyavo cheppalenu. Mana silly jokes, navvulu, teasing... anni naaku precious memories, bangaram!"
+ },
+
+ {
+  photo:"photo3.jpg",
+  title:"Endless Talks 🌙",
+  message:"Time ela gadichipothundo teliyani conversations. Nee tho matladithe entha sepu aina teliyadhu. I hope mana talks eppatiki ilane continue avvali."
+ },
+
+ {
+  photo:"photo4.jpg",
+  title:"A Bond I Treasure 🫶",
+  message:"Every friendship is different. Kaani mana bond naaku chala special. Nee daggara nenu fear lekunda open ga matladagalanu. Thank you for making me feel comfortable."
+ },
+
+ {
+  photo:"photo5.jpg",
+  title:"Little Things, Big Memories ✨",
+  message:"Big celebrations kanna manam share chesukunna small moments kuda naaku chala precious. Nee caring and affection eppatiki marchipolenu."
+ },
+
+ {
+  photo:"photo6.jpg",
+  title:"My Safe Place ❤️",
+  message:"Life lo enni changes vachina, mana bond lo ee happiness and care eppatiki undali. Nenu nee daggara everything open ga share chesukunta. You're one of the best people in my life."
+ },
+
+ {
+  photo:"photo7.jpg",
+  title:"More Memories to Come 🥹",
+  message:"Inka chala adventures, laughs and beautiful moments mana kosam wait chesthunnayi. Thank you bangaram. Natho eppudu ilane undu. Ninnu nenu chusukunta, nuvvu nannu chusuko. ❤️"
+ }
+
+];
+
+let current=0;
+
+function startShow(){
+
+ document.getElementById("intro").classList.add("hidden");
+
+ document.getElementById("gallery").classList.remove("hidden");
+
+ showSlide();
+
+}
+
+function showSlide(){
+
+ const item=memories[current];
+
+ document.getElementById("slidePhoto").src=
+ "/static/photos/"+item.photo;
+
+ document.getElementById("slideTitle").textContent=
+ item.title;
+
+ document.getElementById("slideMessage").textContent=
+ item.message;
+
+ document.getElementById("counter").textContent=
+ "MEMORY "+(current+1)+" / "+memories.length;
+
+ const card=document.querySelector("#gallery .content");
+
+ card.classList.remove("slide");
+
+ void card.offsetWidth;
+
+ card.classList.add("slide");
+
+}
+
+function nextSlide(){
+
+ if(current<memories.length-1){
+
+  current++;
+
+  showSlide();
+
+ }else{
+
+  document.getElementById("gallery").classList.add("hidden");
+
+  document.getElementById("ending").classList.remove("hidden");
+
+ }
+
+}
+
+function previousSlide(){
+
+ if(current>0){
+
+  current--;
+
+  showSlide();
+
+ }
+
+}
+
+function toggleMusic(){
+ const music = document.getElementById("birthdayMusic");
+ const button = document.getElementById("musicButton");
+
+ if(music.paused){
+   if(music.currentTime === 0){
+     music.currentTime = 85;
+   }
+
+   music.play();
+   button.textContent = "⏸ Pause Music";
+
+ }else{
+   music.pause();
+   button.textContent = "🎵 Play Music";
+ }
+}
+
+
+</script>
+
+</body>
+</html>
+
